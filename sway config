@@ -1,0 +1,39 @@
+## --- CUSTOM KEYBINDS ---
+
+## --- SCREENSHOTS (grim + slurp + wl-clipboard) ---
+
+# Print = full screen -> clipboard
+bindsym Print exec sh -c 'grim - | wl-copy'
+# Super+Print = full screen -> file
+bindsym $mod+Print exec sh -c 'grim "$HOME/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png"'
+# Shift+Print = region -> clipboard
+bindsym Shift+Print exec sh -c 'grim -g "$(slurp)" - | wl-copy'
+# Super+Shift+Print = region -> file
+bindsym $mod+Shift+Print exec sh -c 'grim -g "$(slurp)" "$HOME/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png"'
+# Ctrl+Super+Print = full screen -> clipboard THEN file
+bindsym Ctrl+$mod+Print exec sh -c 'f="$HOME/Pictures/Screenshots/Screenshot-$(date +%F_%H-%M-%S).png"; grim - | tee "$f" | wl-copy'
+
+## --- BRIGHTNESS CONTROLS (brightnessctl) ---
+
+bindsym XF86MonBrightnessUp   exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+## --- VOLUME CONTROLS (PipeWire / WirePlumber) ---
+
+# Speakers / headphones
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute        exec wpctl set-mute   @DEFAULT_AUDIO_SINK@ toggle
+
+# Microphone
+bindsym XF86AudioMicMute     exec wpctl set-mute   @DEFAULT_AUDIO_SOURCE@ toggle
+
+## --- KEYBOARD SETTINGS (XKB) ---	
+input type:keyboard {
+    xkb_layout gb
+}
+
+## Set your keyboard to whatever layout you like if US isn't default
+
+## --- XWAYLAND ---
+xwayland enable
