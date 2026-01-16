@@ -1,0 +1,22 @@
+#Added custom module to show battery status outside of terminal for laptop users, run ls /sys/class/power_supply to determin if your module
+needs to be BAT0 or BAT1, mine is BAT1.
+
+   "modules-right": [
+        "tray",
+        "pulseaudio",
+        "clock",
+      	"battery",
+        "custom/exit"
+
+   "battery": {
+        "bat": "BAT1",
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{time} {icon} {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
